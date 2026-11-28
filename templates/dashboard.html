@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fraud Detection Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #142d49;
+        }
+
+        header {
+            background: #112b45;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 19px;
+            color: #dceaff;
+        }
+
+        nav {
+            background: #203f62;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #35e0bd;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #71839b;
+            font-size: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card h3 {
+            color: #71839b;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card h2 {
+            font-size: 38px;
+        }
+
+        .total {
+            color: #142d49;
+        }
+
+        .fraud {
+            color: #e53945;
+        }
+
+        .genuine {
+            color: #079b7d;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .chart-card h2 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .chart-card p {
+            color: #71839b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .chart-container {
+            height: 350px;
+            position: relative;
+        }
+
+        .percentage {
+            text-align: center;
+            margin-top: 20px;
+            color: #526b88;
+            font-size: 15px;
+        }
+
+        .performance-link {
+            display: inline-block;
+            background: #079b7d;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 9px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .performance-link:hover {
+            background: #087e68;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+        }
+
+        .info-card h2 {
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #71839b;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #112b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 850px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 28px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .chart-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Fraud Detection System</h1>
+    <p>AI-Powered Financial Fraud Detection &amp; Prevention</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard" class="active">Dashboard</a>
+    <a href="/history">Transaction History</a>
+    <a href="/about">About Project</a>
+    <a href="/performance">Model Performance</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="page-heading">
+        <h2>Fraud Detection Dashboard</h2>
+        <p>
+            Real-time overview of analyzed financial transactions
+            and fraud prediction statistics.
+        </p>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>📊 Total Transactions</h3>
+            <h2 class="total">{{ "{:,}".format(total) }}</h2>
+            <p>Transactions analyzed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🚨 Fraud Transactions</h3>
+            <h2 class="fraud">{{ "{:,}".format(fraud) }}</h2>
+            <p>{{ fraud_percent }}% of analyzed transactions</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🛡️ Genuine Transactions</h3>
+            <h2 class="genuine">{{ "{:,}".format(genuine) }}</h2>
+            <p>{{ genuine_percent }}% of analyzed transactions</p>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="chart-grid">
+
+        <!-- PIE / DOUGHNUT CHART -->
+        <div class="chart-card">
+
+            <h2>Fraud vs Genuine Analysis</h2>
+
+            <p>
+                Distribution of fraudulent and genuine transactions.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="fraudChart"></canvas>
+            </div>
+
+            <div class="percentage">
+                Fraud: {{ fraud_percent }}%
+                |
+                Genuine: {{ genuine_percent }}%
+            </div>
+
+        </div>
+
+        <!-- LINE CHART -->
+        <div class="chart-card">
+
+            <h2>Fraud Probability Trend</h2>
+
+            <p>
+                Fraud probability of the latest 20 analyzed transactions.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE LINK -->
+    <div class="info-card">
+
+        <h2>Model Performance Analysis</h2>
+
+        <p>
+            Explore the performance of the Artificial Neural Network
+            used in this fraud detection system. View accuracy,
+            precision, recall and F1-score.
+        </p>
+
+        <a href="/performance" class="performance-link">
+            View Model Performance →
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>Fraud Detection in Financial Transactions Using Deep Learning</p>
+</footer>
+
+<!-- CHART JAVASCRIPT -->
+<script>
+
+    // PIE / DOUGHNUT CHART
+    const fraudChart = document.getElementById('fraudChart');
+
+    new Chart(fraudChart, {
+
+        type: 'doughnut',
+
+        data: {
+            labels: ['Fraud', 'Genuine'],
+
+            datasets: [{
+                data: [
+                    {{ fraud }},
+                    {{ genuine }}
+                ],
+
+                backgroundColor: [
+                    '#e53945',
+                    '#079b7d'
+                ],
+
+                borderColor: '#ffffff',
+                borderWidth: 3,
+                hoverOffset: 12
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            },
+
+            cutout: '60%'
+        }
+
+    });
+
+
+    // FRAUD PROBABILITY LINE CHART
+    const trendChart = document.getElementById('trendChart');
+
+    new Chart(trendChart, {
+
+        type: 'line',
+
+        data: {
+            labels: {{ trend_labels | tojson }},
+
+            datasets: [{
+
+                label: 'Fraud Probability (%)',
+
+                data: {{ trend_probabilities | tojson }},
+
+                borderColor: '#e53945',
+
+                backgroundColor: 'rgba(229, 57, 69, 0.12)',
+
+                borderWidth: 3,
+
+                pointRadius: 5,
+
+                pointBackgroundColor: '#e53945',
+
+                fill: true,
+
+                tension: 0.35
+
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Fraud Probability (%)'
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Transaction ID'
+                    }
+                }
+            },
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

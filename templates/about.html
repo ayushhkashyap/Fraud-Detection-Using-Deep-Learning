@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project - Fraud Detection System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #142d49;
+        }
+
+        header {
+            background: #112b45;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #dceaff;
+            font-size: 19px;
+        }
+
+        nav {
+            background: #203f62;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #35e0bd;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #71839b;
+            font-size: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #526b88;
+        }
+
+        .objectives {
+            padding-left: 25px;
+            color: #526b88;
+            line-height: 2;
+            font-size: 17px;
+        }
+
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .technology {
+            background: #f3f7fb;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            color: #203f62;
+        }
+
+        .performance-card {
+            background: linear-gradient(120deg, #112b45, #205875);
+            color: white;
+            text-align: center;
+        }
+
+        .performance-card h2 {
+            color: white;
+        }
+
+        .performance-card p {
+            color: #e0eaf5;
+            margin-bottom: 25px;
+        }
+
+        .performance-button {
+            display: inline-block;
+            background: #079b7d;
+            color: white;
+            text-decoration: none;
+            padding: 15px 28px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .performance-button:hover {
+            background: #087e68;
+        }
+
+        footer {
+            background: #112b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 28px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fraud Detection System</h1>
+    <p>AI-Powered Financial Fraud Detection &amp; Prevention</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">Transaction History</a>
+    <a href="/about" class="active">About Project</a>
+    <a href="/performance">Model Performance</a>
+</nav>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h2>About Our Project</h2>
+        <p>Learn about our deep learning-based fraud detection system.</p>
+    </div>
+
+    <div class="card">
+        <h2>Project Overview</h2>
+        <p>
+            The Fraud Detection System is a web-based application
+            developed to identify potentially fraudulent financial
+            transactions using an Artificial Neural Network (ANN).
+            Users can upload transaction datasets in CSV format and
+            receive fraud predictions with probability scores.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Problem Statement</h2>
+        <p>
+            Financial fraud is a major challenge in digital payment
+            systems. Fraudulent transactions are much less frequent
+            than genuine transactions, making them difficult to identify.
+            This project uses a deep learning model to analyze
+            transaction patterns and classify transactions as Fraud
+            or Genuine.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Project Objectives</h2>
+        <ul class="objectives">
+            <li>Detect potentially fraudulent financial transactions.</li>
+            <li>Use an Artificial Neural Network for classification.</li>
+            <li>Calculate the estimated fraud probability.</li>
+            <li>Store analyzed transactions in an SQLite database.</li>
+            <li>Display transaction statistics through a dashboard.</li>
+            <li>Provide transaction history and downloadable results.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Technologies Used</h2>
+
+        <div class="technology-grid">
+            <div class="technology">Python</div>
+            <div class="technology">Flask</div>
+            <div class="technology">TensorFlow / Keras</div>
+            <div class="technology">Artificial Neural Network</div>
+            <div class="technology">HTML &amp; CSS</div>
+            <div class="technology">JavaScript</div>
+            <div class="technology">SQLite Database</div>
+            <div class="technology">Pandas &amp; NumPy</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Algorithm Used</h2>
+        <p>
+            This project uses an Artificial Neural Network (ANN),
+            a deep learning algorithm. The network learns patterns
+            from transaction data and predicts whether a transaction
+            is potentially fraudulent or genuine.
+        </p>
+    </div>
+
+    <!-- MODEL PERFORMANCE -->
+    <div class="card performance-card">
+        <h2>Model Performance Analysis</h2>
+
+        <p>
+            Explore the trained model's evaluation results,
+            including Accuracy, Precision, Recall and F1-Score.
+        </p>
+
+        <a href="/performance" class="performance-button">
+            View Model Performance →
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>Fraud Detection in Financial Transactions Using Deep Learning</p>
+</footer>
+
+</body>
+</html>

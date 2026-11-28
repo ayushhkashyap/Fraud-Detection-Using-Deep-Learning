@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance | Fraud Detection</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #142d49;
+        }
+
+        header {
+            background: #112b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        nav {
+            background: #203f62;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #35e0bd;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card, .chart-box, .info {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            color: #71839b;
+            font-size: 17px;
+        }
+
+        .card h2 {
+            font-size: 34px;
+            margin-bottom: 5px;
+        }
+
+        .accuracy { color: #087fbd; }
+        .precision { color: #e44b55; }
+        .recall { color: #079b7d; }
+        .f1 { color: #8056c7; }
+
+        .chart-container {
+            height: 350px;
+            position: relative;
+        }
+
+        .info p {
+            line-height: 1.8;
+            color: #65758b;
+        }
+
+        footer {
+            background: #112b45;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fraud Detection System</h1>
+    <p>AI-Powered Financial Fraud Detection & Prevention</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">Transaction History</a>
+    <a href="/about">About Project</a>
+    <a href="/performance">Model Performance</a>
+</nav>
+
+<div class="container">
+
+    <h1>Model Performance Analysis</h1>
+    <p>Evaluation results of our Artificial Neural Network model.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Accuracy</h3>
+            <h2 class="accuracy">{{ accuracy }}%</h2>
+            <p>Overall correct predictions</p>
+        </div>
+
+        <div class="card">
+            <h3>Fraud Precision</h3>
+            <h2 class="precision">{{ precision }}%</h2>
+            <p>Correctness of fraud predictions</p>
+        </div>
+
+        <div class="card">
+            <h3>Fraud Recall</h3>
+            <h2 class="recall">{{ recall }}%</h2>
+            <p>Fraud cases successfully detected</p>
+        </div>
+
+        <div class="card">
+            <h3>Fraud F1-Score</h3>
+            <h2 class="f1">{{ f1_score }}%</h2>
+            <p>Balance between precision and recall</p>
+        </div>
+
+    </div>
+
+    <div class="chart-box">
+        <h2>Model Performance Comparison</h2>
+
+        <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+        </div>
+    </div>
+
+    <div class="info">
+        <h2>About the Algorithm</h2>
+
+        <p>
+            This project uses an Artificial Neural Network (ANN)
+            to identify potentially fraudulent financial transactions.
+            The model analyzes transaction features and classifies
+            transactions as Fraud or Genuine.
+        </p>
+
+        <h3>Evaluation Metrics</h3>
+
+        <p>
+            <b>Accuracy:</b> Measures the percentage of all predictions
+            that are correct.
+        </p>
+
+        <p>
+            <b>Precision:</b> Measures how many transactions predicted
+            as fraud were actually fraudulent.
+        </p>
+
+        <p>
+            <b>Recall:</b> Measures how many actual fraudulent
+            transactions were successfully detected.
+        </p>
+
+        <p>
+            <b>F1-Score:</b> Combines precision and recall into
+            one performance measure.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Fraud Detection in Financial Transactions Using Deep Learning
+</footer>
+
+<script>
+    const ctx = document.getElementById('performanceChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'Accuracy',
+                'Precision',
+                'Recall',
+                'F1-Score'
+            ],
+
+            datasets: [{
+                label: 'Performance (%)',
+
+                data: [
+                    {{ accuracy }},
+                    {{ precision }},
+                    {{ recall }},
+                    {{ f1_score }}
+                ],
+
+                backgroundColor: [
+                    '#168ac4',
+                    '#e44b55',
+                    '#079b7d',
+                    '#8056c7'
+                ],
+
+                borderRadius: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Percentage (%)'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
