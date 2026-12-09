@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Transaction Details - Fraud Detection</title>
+    <title>Transaction Details | Fraud Detection System</title>
 
     <style>
         * {
@@ -15,240 +14,338 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f1f5fb;
-            color: #142d49;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #080e1c;
+            color: #e8eefc;
+            min-height: 100vh;
         }
 
         header {
-            background: #112b45;
-            color: white;
-            text-align: center;
-            padding: 28px 15px;
+            padding: 25px 7%;
+            background: #0d172b;
+            border-bottom: 1px solid #1d2b46;
         }
 
         header h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
+            color: #ffffff;
+            font-size: 25px;
+            letter-spacing: 0.5px;
         }
 
         header p {
-            color: #dceaff;
-            font-size: 18px;
+            color: #91a3c2;
+            margin-top: 6px;
+            font-size: 13px;
         }
 
         nav {
-            background: #203f62;
-            padding: 18px;
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
-            gap: 30px;
+            gap: 28px;
+            padding: 17px 7%;
+            background: #101c32;
+            border-bottom: 1px solid #1d2b46;
         }
 
         nav a {
-            color: white;
+            color: #a8b8d4;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 17px;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        nav a:hover {
-            color: #35e0bd;
+        nav a:hover,
+        nav a.active {
+            color: #42c8ff;
         }
 
         .container {
-            max-width: 1250px;
-            margin: 40px auto;
-            padding: 0 20px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 45px auto;
         }
 
-        .main-card {
-            background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-        }
-
-        .main-card h2 {
-            font-size: 30px;
+        .page-heading {
             margin-bottom: 30px;
         }
 
-        .details-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
+        .page-heading .eyebrow {
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
-        .details-box,
-        .analysis-box {
-            background: #f8fafc;
-            border: 1px solid #dce5ef;
-            border-radius: 16px;
-            padding: 30px;
+        .page-heading h2 {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 10px;
         }
 
-        .details-box h3,
-        .analysis-box h3 {
-            font-size: 24px;
-            margin-bottom: 25px;
+        .page-heading p {
+            color: #91a3c2;
+            line-height: 1.6;
         }
 
-        .detail-row {
+        .details-card {
+            background: linear-gradient(145deg, #111f38, #0d172b);
+            border: 1px solid #263957;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-top {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
             gap: 15px;
-            padding: 20px 0;
-            border-bottom: 1px solid #dce5ef;
-            font-size: 17px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #263957;
         }
 
-        .detail-row span:first-child {
-            color: #71839b;
-            font-weight: bold;
+        .transaction-label {
+            color: #91a3c2;
+            font-size: 13px;
+            margin-bottom: 8px;
         }
 
-        .detail-row strong {
-            text-align: right;
-            overflow-wrap: anywhere;
+        .transaction-id {
+            font-size: 27px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .status {
+            padding: 10px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .fraud {
-            color: #e53945;
+            color: #ff7777;
+            background: rgba(255, 70, 70, 0.13);
+            border: 1px solid rgba(255, 90, 90, 0.35);
         }
 
         .genuine {
-            color: #079b7d;
+            color: #4adea2;
+            background: rgba(40, 210, 140, 0.12);
+            border: 1px solid rgba(40, 210, 140, 0.3);
         }
 
-        .probability-circle {
-            width: 230px;
-            height: 230px;
-            margin: 25px auto;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: conic-gradient(
-                #e53945 {{ fraud_probability }}%,
-                #e1e7ef {{ fraud_probability }}%
-            );
+        .amount-section {
+            margin: 30px 0;
+            padding: 27px;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #142c4d, #123b56);
+            border: 1px solid #245579;
         }
 
-        .circle-inner {
-            width: 185px;
-            height: 185px;
-            background: #f8fafc;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 32px;
-            font-weight: bold;
+        .amount-section p {
+            color: #a9c4df;
+            font-size: 13px;
+            margin-bottom: 10px;
         }
 
-        .risk-label {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 19px;
-            font-weight: bold;
+        .amount {
+            font-size: 38px;
+            font-weight: 750;
+            color: #ffffff;
+            overflow-wrap: anywhere;
         }
 
-        .risk-badge {
-            display: block;
-            width: fit-content;
-            margin: 18px auto;
-            padding: 13px 25px;
-            border-radius: 30px;
-            font-weight: bold;
-        }
-
-        .low-risk {
-            color: #087c58;
-            background: #d7f8e8;
-        }
-
-        .medium-risk {
-            color: #9a6500;
-            background: #fff0c2;
-        }
-
-        .high-risk {
-            color: #bd2525;
-            background: #ffe0e0;
-        }
-
-        .meter-title {
-            margin-top: 35px;
-            margin-bottom: 12px;
+        .section-title {
+            color: #ffffff;
             font-size: 18px;
-            font-weight: bold;
+            margin: 30px 0 18px;
         }
 
-        .meter {
-            height: 16px;
-            background: #e1e7ef;
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .info-box {
+            background: #101d33;
+            border: 1px solid #263957;
+            padding: 21px;
+            border-radius: 13px;
+        }
+
+        .info-box p {
+            color: #91a3c2;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .info-box h3 {
+            color: #eaf2ff;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .probability-section {
+            margin-top: 30px;
+            padding: 24px;
+            background: #101d33;
+            border: 1px solid #263957;
+            border-radius: 15px;
+        }
+
+        .probability-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .probability-heading h3 {
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .probability-value {
+            color: #42c8ff;
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .progress-track {
+            height: 12px;
+            width: 100%;
+            background: #263957;
             border-radius: 20px;
             overflow: hidden;
         }
 
-        .meter-fill {
+        .progress-fill {
             height: 100%;
-            width: {{ fraud_probability }}%;
-            background: #e53945;
+            width: {{ [[fraud_probability|default(probability|default(0), true)|float, 0]|max, 100]|min }}%;
             border-radius: 20px;
+            background:
+                {% if prediction == "Fraud" %}
+                    linear-gradient(90deg, #f87171, #ef4444);
+                {% else %}
+                    linear-gradient(90deg, #22c55e, #4adea2);
+                {% endif %}
+            transition: width 0.5s ease;
         }
 
-        .description {
-            color: #71839b;
+        .probability-note {
+            color: #91a3c2;
+            font-size: 12px;
+            margin-top: 13px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            margin-top: 25px;
+            padding: 17px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            color: #b8d8f2;
+            font-size: 13px;
             line-height: 1.7;
-            text-align: center;
-            margin-top: 20px;
         }
 
-        .back-button {
-            display: inline-block;
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
             margin-top: 30px;
-            background: #079b7d;
-            color: white;
-            text-decoration: none;
-            padding: 15px 25px;
-            border-radius: 9px;
-            font-weight: bold;
         }
 
-        .back-button:hover {
-            background: #087e68;
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 650;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: linear-gradient(90deg, #168cff, #22c8ed);
+            color: #ffffff;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(34, 160, 255, 0.25);
+        }
+
+        .secondary-button {
+            background: #172741;
+            color: #d5e5fa;
+            border: 1px solid #344967;
+        }
+
+        .secondary-button:hover {
+            background: #203858;
         }
 
         footer {
-            background: #112b45;
-            color: white;
             text-align: center;
             padding: 25px;
             margin-top: 50px;
+            color: #71839f;
+            border-top: 1px solid #1d2b46;
+            font-size: 12px;
         }
 
-        @media(max-width: 800px) {
-            .details-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .detail-row {
-                font-size: 15px;
-            }
-
-            header h1 {
-                font-size: 28px;
+        @media(max-width: 650px) {
+            header {
+                padding: 22px 5%;
             }
 
             nav {
-                gap: 15px;
+                padding: 15px 5%;
+                gap: 16px;
             }
 
-            .main-card {
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .details-card {
                 padding: 20px;
+            }
+
+            .page-heading h2 {
+                font-size: 26px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amount {
+                font-size: 30px;
+            }
+
+            .card-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .probability-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions .button {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -264,118 +361,118 @@
 <nav>
     <a href="/">Home</a>
     <a href="/dashboard">Dashboard</a>
-    <a href="/history">Transaction History</a>
+    <a href="/history" class="active">Transaction History</a>
     <a href="/about">About Project</a>
     <a href="/performance">Model Performance</a>
 </nav>
 
 <div class="container">
 
-    <div class="main-card">
-
+    <div class="page-heading">
+        <div class="eyebrow">Transaction Analysis</div>
         <h2>Transaction Details</h2>
+        <p>
+            Review the individual transaction information and
+            its Artificial Neural Network prediction.
+        </p>
+    </div>
 
-        <div class="details-grid">
+    <div class="details-card">
 
-            <!-- TRANSACTION INFORMATION -->
+        <div class="card-top">
 
-            <div class="details-box">
-
-                <h3>Transaction Information</h3>
-
-                <div class="detail-row">
-                    <span>Transaction ID</span>
-                    <strong>{{ transaction_id }}</strong>
+            <div>
+                <p class="transaction-label">TRANSACTION REFERENCE</p>
+                <div class="transaction-id">
+                    #{{ transaction_id }}
                 </div>
-
-                <div class="detail-row">
-                    <span>Date &amp; Time</span>
-                    <strong>{{ transaction_time }}</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Transaction Amount</span>
-                    <strong>₹ {{ "%.2f"|format(amount) }}</strong>
-                </div>
-
-                <div class="detail-row">
-                    <span>Prediction</span>
-
-                    {% if prediction == "Fraud" %}
-                        <strong class="fraud">Fraud Transaction</strong>
-                    {% else %}
-                        <strong class="genuine">Genuine Transaction</strong>
-                    {% endif %}
-                </div>
-
-                <div class="detail-row">
-                    <span>Fraud Probability</span>
-                    <strong>{{ "%.2f"|format(fraud_probability) }}%</strong>
-                </div>
-
-                <a href="/history" class="back-button">
-                    ← Back to Transaction History
-                </a>
-
             </div>
 
+            {% if prediction == "Fraud" %}
+                <span class="status fraud">● Fraud Detected</span>
+            {% else %}
+                <span class="status genuine">● Genuine Transaction</span>
+            {% endif %}
 
-            <!-- FRAUD ANALYSIS -->
+        </div>
 
-            <div class="analysis-box">
+        <div class="amount-section">
+            <p>TRANSACTION AMOUNT</p>
+            <div class="amount">
+                ₹ {{ "%.2f"|format(amount|float) }}
+            </div>
+        </div>
 
-                <h3 style="text-align:center;">
-                    Fraud Probability Analysis
-                </h3>
+        <h3 class="section-title">Transaction Information</h3>
 
-                <div class="probability-circle">
+        <div class="info-grid">
 
-                    <div class="circle-inner">
-                        {{ "%.2f"|format(fraud_probability) }}%
-                    </div>
+            <div class="info-box">
+                <p>Transaction ID</p>
+                <h3>#{{ transaction_id }}</h3>
+            </div>
 
-                </div>
+            <div class="info-box">
+                <p>Date &amp; Time</p>
+                <h3>{{ transaction_time }}</h3>
+            </div>
 
-                <p class="risk-label">
-                    Estimated Fraud Probability
-                </p>
+            <div class="info-box">
+                <p>Transaction Amount</p>
+                <h3>₹ {{ "%.2f"|format(amount|float) }}</h3>
+            </div>
 
-                {% if fraud_probability >= 50 %}
+            <div class="info-box">
+                <p>ANN Prediction</p>
 
-                    <span class="risk-badge high-risk">
-                        High Estimated Risk
-                    </span>
-
-                {% elif fraud_probability >= 20 %}
-
-                    <span class="risk-badge medium-risk">
-                        Medium Estimated Risk
-                    </span>
-
+                {% if prediction == "Fraud" %}
+                    <h3 style="color:#ff7777;">Fraud</h3>
                 {% else %}
-
-                    <span class="risk-badge low-risk">
-                        Low Estimated Risk
-                    </span>
-
+                    <h3 style="color:#4adea2;">Genuine</h3>
                 {% endif %}
-
-                <p class="meter-title">
-                    Probability Meter
-                </p>
-
-                <div class="meter">
-                    <div class="meter-fill"></div>
-                </div>
-
-                <p class="description">
-                    This percentage represents the fraud probability
-                    predicted by the Artificial Neural Network model.
-                    A higher probability indicates a higher estimated
-                    risk of fraudulent activity.
-                </p>
-
             </div>
+
+        </div>
+
+        <div class="probability-section">
+
+            <div class="probability-heading">
+                <h3>Fraud Probability Score</h3>
+
+                <span class="probability-value">
+                    {{ "%.2f"|format(
+                        fraud_probability|default(probability|default(0), true)|float
+                    ) }}%
+                </span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+
+            <p class="probability-note">
+                This percentage represents the ANN model's estimated
+                fraud probability for this transaction.
+            </p>
+
+        </div>
+
+        <div class="notice">
+            <strong>Important:</strong>
+            This result is an AI-generated prediction, not confirmation
+            of financial fraud. Suspicious transactions should be
+            reviewed before taking any action.
+        </div>
+
+        <div class="actions">
+
+            <a href="/history" class="button primary-button">
+                ← Back to Transaction History
+            </a>
+
+            <a href="/dashboard" class="button secondary-button">
+                View Dashboard
+            </a>
 
         </div>
 
@@ -384,7 +481,7 @@
 </div>
 
 <footer>
-    <p>Fraud Detection in Financial Transactions Using Deep Learning</p>
+    Fraud Detection System | Deep Learning Using Artificial Neural Network
 </footer>
 
 </body>

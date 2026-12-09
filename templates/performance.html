@@ -4,107 +4,398 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Model Performance | Fraud Detection</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Model Performance | Fraud Detection System</title>
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5fb;
-            color: #142d49;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #080e1c;
+            color: #e8eefc;
+            min-height: 100vh;
         }
 
         header {
-            background: #112b45;
-            color: white;
-            text-align: center;
-            padding: 25px;
+            padding: 25px 7%;
+            background: #0d172b;
+            border-bottom: 1px solid #1d2b46;
         }
 
         header h1 {
-            margin: 0 0 10px;
-            font-size: 32px;
+            color: #fff;
+            font-size: 25px;
+        }
+
+        header p {
+            color: #91a3c2;
+            margin-top: 6px;
+            font-size: 13px;
         }
 
         nav {
-            background: #203f62;
-            padding: 18px;
-            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 17px 7%;
+            background: #101c32;
+            border-bottom: 1px solid #1d2b46;
         }
 
         nav a {
-            color: white;
+            color: #a8b8d4;
             text-decoration: none;
-            margin: 0 12px;
-            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        nav a:hover {
-            color: #35e0bd;
+        nav a:hover,
+        nav a.active {
+            color: #42c8ff;
         }
 
         .container {
-            max-width: 1250px;
-            margin: 35px auto;
-            padding: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 45px auto;
         }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h2 {
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #91a3c2;
+            line-height: 1.7;
+        }
+
+        .overview-card {
+            background: linear-gradient(120deg, #142c4d, #123b56);
+            border: 1px solid #245579;
+            padding: 25px 28px;
+            border-radius: 17px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
             gap: 20px;
         }
 
-        .card, .chart-box, .info {
-            background: white;
-            padding: 25px;
+        .overview-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .overview-card p {
+            color: #b8d8f2;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .threshold-box {
+            background: rgba(8, 14, 28, 0.45);
+            border: 1px solid rgba(140, 200, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px 22px;
+            min-width: 170px;
+        }
+
+        .threshold-box span {
+            display: block;
+            color: #a9c4df;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .threshold-box strong {
+            color: #42c8ff;
+            font-size: 25px;
+        }
+
+        .section-heading {
+            font-size: 20px;
+            color: #fff;
+            margin: 35px 0 18px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .metric-card {
+            background: linear-gradient(145deg, #111f38, #0d172b);
+            border: 1px solid #263957;
             border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-            margin-bottom: 22px;
+            padding: 23px;
+            transition: 0.3s;
+            min-width: 0;
         }
 
-        .card h3 {
-            color: #71839b;
-            font-size: 17px;
+        .metric-card:hover {
+            transform: translateY(-4px);
+            border-color: #328ac5;
         }
 
-        .card h2 {
-            font-size: 34px;
-            margin-bottom: 5px;
+        .metric-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #42c8ff;
+            font-size: 21px;
+            margin-bottom: 19px;
         }
 
-        .accuracy { color: #087fbd; }
-        .precision { color: #e44b55; }
-        .recall { color: #079b7d; }
-        .f1 { color: #8056c7; }
-
-        .chart-container {
-            height: 350px;
-            position: relative;
+        .metric-card h3 {
+            color: #a8b8d4;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
         }
 
-        .info p {
-            line-height: 1.8;
-            color: #65758b;
+        .metric-value {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 750;
+            overflow-wrap: anywhere;
         }
 
-        footer {
-            background: #112b45;
-            color: white;
+        .metric-card p {
+            color: #7f94b5;
+            font-size: 12px;
+            margin-top: 9px;
+            line-height: 1.5;
+        }
+
+        .content-card {
+            background: linear-gradient(145deg, #111f38, #0d172b);
+            border: 1px solid #263957;
+            border-radius: 17px;
+            padding: 28px;
+            margin-top: 28px;
+        }
+
+        .content-card h3 {
+            font-size: 19px;
+            color: #fff;
+            margin-bottom: 9px;
+        }
+
+        .content-description {
+            color: #91a3c2;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .matrix-wrapper {
+            overflow-x: auto;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px;
+            min-width: 420px;
+        }
+
+        .matrix-table th {
+            color: #a8b8d4;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 13px;
             text-align: center;
+        }
+
+        .matrix-table td {
+            background: #172741;
+            border: 1px solid #304766;
+            padding: 22px 15px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: 750;
+            color: #fff;
+        }
+
+        .matrix-table td.correct {
+            background: rgba(34, 197, 140, 0.12);
+            border-color: rgba(34, 197, 140, 0.3);
+            color: #4adea2;
+        }
+
+        .matrix-table td.incorrect {
+            background: rgba(248, 113, 113, 0.1);
+            border-color: rgba(248, 113, 113, 0.3);
+            color: #ff8585;
+        }
+
+        .matrix-label {
+            color: #91a3c2;
+            font-size: 12px;
+            display: block;
+            margin-top: 7px;
+            font-weight: 500;
+        }
+
+        .matrix-note {
+            color: #91a3c2;
+            font-size: 12px;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        .explanation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .explanation {
+            background: #101d33;
+            border: 1px solid #263957;
+            border-radius: 12px;
             padding: 20px;
         }
 
+        .explanation h4 {
+            color: #42c8ff;
+            font-size: 15px;
+            margin-bottom: 9px;
+        }
+
+        .explanation p {
+            color: #a8b8d4;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .note-card {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: #b8d8f2;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 650;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: linear-gradient(90deg, #168cff, #22c8ed);
+            color: #fff;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(34, 160, 255, 0.25);
+        }
+
+        .secondary-button {
+            background: #172741;
+            color: #d5e5fa;
+            border: 1px solid #344967;
+        }
+
+        .secondary-button:hover {
+            background: #203858;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            color: #71839f;
+            border-top: 1px solid #1d2b46;
+            font-size: 12px;
+        }
+
+        @media(max-width: 950px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media(max-width: 600px) {
-            nav a {
-                display: inline-block;
-                margin: 8px;
+            header {
+                padding: 22px 5%;
+            }
+
+            nav {
+                padding: 15px 5%;
+                gap: 16px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 30px auto;
+            }
+
+            .page-heading h2 {
+                font-size: 26px;
+            }
+
+            .metrics-grid,
+            .explanation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-card {
+                padding: 19px;
+            }
+
+            .overview-card {
+                padding: 20px;
+            }
+
+            .actions .button {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -114,7 +405,7 @@
 
 <header>
     <h1>Fraud Detection System</h1>
-    <p>AI-Powered Financial Fraud Detection & Prevention</p>
+    <p>AI-Powered Financial Fraud Detection &amp; Prevention</p>
 </header>
 
 <nav>
@@ -122,81 +413,218 @@
     <a href="/dashboard">Dashboard</a>
     <a href="/history">Transaction History</a>
     <a href="/about">About Project</a>
-    <a href="/performance">Model Performance</a>
+    <a href="/performance" class="active">Model Performance</a>
 </nav>
 
 <div class="container">
 
-    <h1>Model Performance Analysis</h1>
-    <p>Evaluation results of our Artificial Neural Network model.</p>
+    <div class="page-heading">
+        <div class="eyebrow">Artificial Neural Network</div>
+        <h2>Model Performance Analysis</h2>
+        <p>
+            Evaluate the classification performance of your
+            deep learning fraud detection model using actual
+            training and evaluation metrics.
+        </p>
+    </div>
 
-    <div class="cards">
+    <!-- MODEL OVERVIEW -->
 
-        <div class="card">
+    <div class="overview-card">
+
+        <div>
+            <h3>ANN Model Evaluation</h3>
+            <p>
+                Performance indicators generated from the model
+                evaluation results.
+            </p>
+        </div>
+
+        <div class="threshold-box">
+            <span>Fraud Decision Threshold</span>
+            <strong>{{ threshold }}%</strong>
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE METRICS -->
+
+    <h3 class="section-heading">Key Performance Indicators</h3>
+
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <div class="metric-icon">◎</div>
             <h3>Accuracy</h3>
-            <h2 class="accuracy">{{ accuracy }}%</h2>
-            <p>Overall correct predictions</p>
+            <div class="metric-value">{{ accuracy }}%</div>
+            <p>Overall proportion of correct predictions.</p>
         </div>
 
-        <div class="card">
-            <h3>Fraud Precision</h3>
-            <h2 class="precision">{{ precision }}%</h2>
-            <p>Correctness of fraud predictions</p>
+        <div class="metric-card">
+            <div class="metric-icon">✓</div>
+            <h3>Precision</h3>
+            <div class="metric-value">{{ precision }}%</div>
+            <p>How many predicted fraud cases were actually fraud.</p>
         </div>
 
-        <div class="card">
-            <h3>Fraud Recall</h3>
-            <h2 class="recall">{{ recall }}%</h2>
-            <p>Fraud cases successfully detected</p>
+        <div class="metric-card">
+            <div class="metric-icon">⌕</div>
+            <h3>Recall</h3>
+            <div class="metric-value">{{ recall }}%</div>
+            <p>How many actual fraud cases were correctly identified.</p>
         </div>
 
-        <div class="card">
-            <h3>Fraud F1-Score</h3>
-            <h2 class="f1">{{ f1_score }}%</h2>
-            <p>Balance between precision and recall</p>
+        <div class="metric-card">
+            <div class="metric-icon">✦</div>
+            <h3>F1-Score</h3>
+            <div class="metric-value">{{ f1_score }}%</div>
+            <p>Harmonic mean of precision and recall.</p>
         </div>
 
     </div>
 
-    <div class="chart-box">
-        <h2>Model Performance Comparison</h2>
+    <!-- CONFUSION MATRIX -->
 
-        <div class="chart-container">
-            <canvas id="performanceChart"></canvas>
+    <div class="content-card">
+
+        <h3>Confusion Matrix</h3>
+
+        <p class="content-description">
+            A comparison of actual transaction classes against
+            the classes predicted by the ANN model.
+        </p>
+
+        <div class="matrix-wrapper">
+
+            <table class="matrix-table">
+
+                <thead>
+                    <tr>
+                        <th rowspan="2">Actual / Predicted</th>
+                        <th colspan="2">Predicted Class</th>
+                    </tr>
+
+                    <tr>
+                        <th>Genuine</th>
+                        <th>Fraud</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <th>Actual Genuine</th>
+
+                        <td class="correct">
+                            {{ matrix[0][0] }}
+                            <span class="matrix-label">True Negative</span>
+                        </td>
+
+                        <td class="incorrect">
+                            {{ matrix[0][1] }}
+                            <span class="matrix-label">False Positive</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Actual Fraud</th>
+
+                        <td class="incorrect">
+                            {{ matrix[1][0] }}
+                            <span class="matrix-label">False Negative</span>
+                        </td>
+
+                        <td class="correct">
+                            {{ matrix[1][1] }}
+                            <span class="matrix-label">True Positive</span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
         </div>
+
+        <p class="matrix-note">
+            Green cells represent correct classifications.
+            Red cells represent incorrect classifications.
+            Values are taken directly from the model's confusion matrix.
+        </p>
+
     </div>
 
-    <div class="info">
-        <h2>About the Algorithm</h2>
+    <!-- METRIC EXPLANATIONS -->
 
-        <p>
-            This project uses an Artificial Neural Network (ANN)
-            to identify potentially fraudulent financial transactions.
-            The model analyzes transaction features and classifies
-            transactions as Fraud or Genuine.
+    <div class="content-card">
+
+        <h3>Understanding the Evaluation Metrics</h3>
+
+        <p class="content-description">
+            These metrics help explain how effectively the model
+            identifies fraudulent financial transactions.
         </p>
 
-        <h3>Evaluation Metrics</h3>
+        <div class="explanation-grid">
 
-        <p>
-            <b>Accuracy:</b> Measures the percentage of all predictions
-            that are correct.
-        </p>
+            <div class="explanation">
+                <h4>Accuracy</h4>
+                <p>
+                    Measures the percentage of all transactions
+                    classified correctly by the model.
+                </p>
+            </div>
 
-        <p>
-            <b>Precision:</b> Measures how many transactions predicted
-            as fraud were actually fraudulent.
-        </p>
+            <div class="explanation">
+                <h4>Precision</h4>
+                <p>
+                    Measures how reliable the model's fraud
+                    predictions are. Higher precision means fewer
+                    false fraud alerts.
+                </p>
+            </div>
 
-        <p>
-            <b>Recall:</b> Measures how many actual fraudulent
-            transactions were successfully detected.
-        </p>
+            <div class="explanation">
+                <h4>Recall</h4>
+                <p>
+                    Measures the model's ability to identify
+                    actual fraudulent transactions.
+                </p>
+            </div>
 
-        <p>
-            <b>F1-Score:</b> Combines precision and recall into
-            one performance measure.
-        </p>
+            <div class="explanation">
+                <h4>F1-Score</h4>
+                <p>
+                    Combines precision and recall into one score
+                    to provide a balanced evaluation.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="note-card">
+        <strong>Model Evaluation Note:</strong>
+        Accuracy alone may not fully describe fraud detection
+        performance because genuine transactions are much more
+        common than fraudulent transactions. Precision, recall,
+        F1-score and the confusion matrix provide additional
+        information about model performance.
+    </div>
+
+    <!-- NAVIGATION BUTTONS -->
+
+    <div class="actions">
+
+        <a href="/dashboard" class="button primary-button">
+            ← Back to Dashboard
+        </a>
+
+        <a href="/history" class="button secondary-button">
+            View Transaction History
+        </a>
+
     </div>
 
 </div>
@@ -204,59 +632,6 @@
 <footer>
     Fraud Detection in Financial Transactions Using Deep Learning
 </footer>
-
-<script>
-    const ctx = document.getElementById('performanceChart');
-
-    new Chart(ctx, {
-        type: 'bar',
-
-        data: {
-            labels: [
-                'Accuracy',
-                'Precision',
-                'Recall',
-                'F1-Score'
-            ],
-
-            datasets: [{
-                label: 'Performance (%)',
-
-                data: [
-                    {{ accuracy }},
-                    {{ precision }},
-                    {{ recall }},
-                    {{ f1_score }}
-                ],
-
-                backgroundColor: [
-                    '#168ac4',
-                    '#e44b55',
-                    '#079b7d',
-                    '#8056c7'
-                ],
-
-                borderRadius: 8
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    title: {
-                        display: true,
-                        text: 'Percentage (%)'
-                    }
-                }
-            }
-        }
-    });
-</script>
 
 </body>
 </html>
